@@ -1,70 +1,117 @@
-# Getting Started with Create React App
+# EchoLens - Real-time Sign Language Interpreter
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+EchoLens is a real-time sign language interpreter that uses your webcam to recognize hand gestures and converts them into text and voice. This application helps bridge communication between hearing and speech-impaired individuals and the hearing world.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 🎥 Real-time webcam hand gesture recognition
+- ✋ Hand tracking with TensorFlow.js and MediaPipe
+- 🔤 Real-time text output of interpreted signs
+- 🔊 Text-to-speech functionality
+- 🌙 Dark mode support
+- 📱 Responsive design for all screen sizes
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React, TypeScript, Tailwind CSS
+- **AI/ML**: TensorFlow.js, MediaPipe Hands
+- **Voice**: Web Speech API
+- **Animation**: Framer Motion
+- **Styling**: Tailwind CSS with custom theming
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (v14 or later)
+- npm or yarn
+- A modern web browser with WebRTC support (Chrome, Firefox, Edge, etc.)
 
-### `npm run build`
+### Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/echolens.git
+   cd echolens
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Install dependencies:
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Start the development server:
+   ```bash
+   npm start
+   # or
+   yarn start
+   ```
 
-### `npm run eject`
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the app.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Usage
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Allow camera access when prompted
+2. Position your hands in front of the camera
+3. The app will detect hand gestures and display the interpreted text
+4. Use the speaker button to hear the text read aloud
+5. Toggle dark mode using the moon/sun icon in the top-right corner
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+echolens/
+├── public/                 # Static files
+├── src/
+│   ├── components/         # React components
+│   │   ├── WebcamFeed.tsx  # Webcam and hand detection
+│   │   └── OutputDisplay.tsx # Text output and TTS
+│   ├── utils/              # Utility functions
+│   │   └── draw.ts         # Hand drawing utilities
+│   ├── App.tsx             # Main App component
+│   ├── index.tsx           # Entry point
+│   └── index.css           # Global styles
+├── .gitignore
+├── package.json
+├── tailwind.config.js      # Tailwind CSS config
+└── README.md
+```
 
-## Learn More
+## Customization
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Adding New Gestures
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+To add new gestures:
 
-### Code Splitting
+1. Update the gesture detection logic in `WebcamFeed.tsx`
+2. Add new gesture-to-text mappings in the detection function
+3. The app will automatically update with the new gestures
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Styling
 
-### Analyzing the Bundle Size
+This project uses Tailwind CSS for styling. You can customize the theme in `tailwind.config.js`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Future Improvements
 
-### Making a Progressive Web App
+- [ ] Add support for more sign language alphabets
+- [ ] Implement a training mode for custom gestures
+- [ ] Add multi-language support
+- [ ] Improve gesture recognition accuracy
+- [ ] Add user authentication for saving preferences
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## License
 
-### Advanced Configuration
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Acknowledgments
 
-### Deployment
+- [TensorFlow.js](https://www.tensorflow.org/js) for the handpose model
+- [MediaPipe](https://mediapipe.dev/) for hand tracking
+- [React Webcam](https://github.com/mozmorris/react-webcam) for webcam access
+- [Framer Motion](https://www.framer.com/motion/) for animations
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Made with ❤️ by [Your Name]
